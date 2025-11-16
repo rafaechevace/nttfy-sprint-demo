@@ -1,26 +1,223 @@
-@import "tailwindcss";
-
+/* src/app/globals.css */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --brand-blue: #388bff;
+  --brand-blue-light: #5a9fff;
+  --app-bg: #121820; /* Azul oscuro */
+  --sidebar-bg: #03080f; /* Casi negro */
+  --player-bg: #1a222c;
+  --card-bg: #202a38;
+  --text-primary: #ffffff;
+  --text-secondary: #b0c4de; /* Azul pálido */
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+    Arial, sans-serif;
+  background-color: #f0f4f8; /* Fondo claro para la página */
+  color: #333;
+}
+
+/* --- 1. Navegador de Sprints (Arriba) --- */
+.sprint-navigator {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #ffffff;
+  padding: 10px 30px;
+  border-bottom: 2px solid var(--brand-blue);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+.sprint-navigator h2 {
+  color: var(--brand-blue);
+  margin: 0;
+  font-size: 1.5em;
+}
+.sprint-navigator button {
+  background: var(--brand-blue);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  font-size: 1.5em;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.sprint-navigator button:hover:not(:disabled) {
+  background: var(--brand-blue-light);
+}
+.sprint-navigator button:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+/* --- 2. Layout de Página --- */
+.page-layout {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 20px;
+  gap: 20px;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+.mockup-area {
+  flex: 3;
+  min-width: 500px;
+}
+.features-list {
+  flex: 1;
+  min-width: 300px;
+  background: #fff;
+  border-radius: 8px;
+  padding: 20px;
+  height: fit-content;
+  max-height: 85vh;
+  overflow-y: auto;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+.features-list h2 {
+  margin-top: 0;
+  color: var(--brand-blue);
+}
+.features-list li {
+  margin-bottom: 8px;
+  padding: 8px;
+  border-bottom: 1px solid #eee;
+  list-style-type: '✓';
+  padding-left: 10px;
+}
+
+/* --- 3. Maqueta NTTFY (Interna) --- */
+.nttfy-mockup {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  grid-template-columns: 220px 1fr;
+  grid-template-areas: "sidebar main-content" "player-bar player-bar";
+  height: 85vh;
+  background-color: var(--app-bg);
+  color: var(--text-primary);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* --- Sidebar (Maqueta) --- */
+.mockup-sidebar {
+  grid-area: sidebar;
+  background-color: var(--sidebar-bg);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+}
+.mockup-sidebar .logo {
+  font-size: 1.8em;
+  font-weight: bold;
+  margin-bottom: 20px;
+  color: var(--brand-blue-light);
+}
+.mockup-sidebar .menu li {
+  padding: 10px 0;
+  font-weight: bold;
+  color: var(--text-secondary);
+  list-style: none;
+}
+.mockup-sidebar .menu li.active {
+  color: var(--text-primary);
+  border-left: 3px solid var(--brand-blue);
+  padding-left: 10px;
+}
+.premium-ad {
+  margin-top: auto;
+}
+.premium-ad button {
+  background: var(--brand-blue);
+  color: white;
+  border: none;
+  padding: 12px 15px;
+  border-radius: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  width: 100%;
+}
+
+/* --- Contenido Principal (Maqueta) --- */
+.mockup-main-content {
+  grid-area: main-content;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.mockup-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  background: var(--app-bg);
+  border-bottom: 1px solid var(--player-bg);
+}
+.tabs .tab-btn {
+  font-size: 1em;
+  font-weight: bold;
+  color: var(--text-secondary);
+  background: transparent;
+  border: none;
+  padding: 10px 15px;
+  cursor: pointer;
+}
+.tabs .tab-btn.active {
+  color: var(--text-primary);
+  border-bottom: 3px solid var(--brand-blue);
+}
+.user-profile {
+  color: var(--text-primary);
+  font-weight: bold;
+}
+.tab-content {
+  padding: 20px;
+  overflow-y: auto;
+}
+.mockup-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 15px;
+}
+.grid-item {
+  background-color: var(--card-bg);
+  padding: 15px;
+  border-radius: 6px;
+}
+.ad-placeholder-horizontal {
+  background: var(--card-bg);
+  border: 1px dashed var(--text-secondary);
+  color: var(--text-secondary);
+  padding: 20px;
+  text-align: center;
+  border-radius: 6px;
+  margin-bottom: 20px;
+}
+
+/* --- Reproductor (Maqueta) --- */
+.mockup-player {
+  grid-area: player-bar;
+  background-color: var(--player-bg);
+  height: 90px;
+  border-top: 1px solid #000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+}
+.song-info { display: flex; flex-direction: column; }
+.song-info span { font-size: 0.9em; color: var(--text-secondary); }
+
+/* --- Vista Móvil (Sprint 4) --- */
+.mobile-container {
+  padding: 30px;
+  background: var(--app-bg);
+  color: var(--text-primary);
+  border-radius: 8px;
+  text-align: center;
+  height: 85vh;
 }
